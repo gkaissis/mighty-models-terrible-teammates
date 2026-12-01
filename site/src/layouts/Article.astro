@@ -23,6 +23,24 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 const description = frontmatter.abstract ?? frontmatter.subtitle ?? '';
+const ogDescription = frontmatter.ogDescription ? String(frontmatter.ogDescription).trim() : description;
+const rawImage = frontmatter.image ? String(frontmatter.image).trim() : '';
+const ogImage = rawImage
+  ? /^https?:\/\//i.test(rawImage)
+    ? rawImage
+    : Astro.site
+      ? new URL(base + rawImage.replace(/^\/+/, ''), Astro.site).href
+      : base + rawImage.replace(/^\/+/, '')
+  : null;
+const ogImageAlt = frontmatter.imageAlt
+  ? String(frontmatter.imageAlt).trim()
+  : `${frontmatter.title} — ${ogDescription}`;
+const ogImageWidth = frontmatter.imageWidth ?? 1200;
+const ogImageHeight = frontmatter.imageHeight ?? 630;
+const siteName = frontmatter.siteName
+  ? String(frontmatter.siteName).trim()
+  : affiliations[0]?.name ?? 'HTAIL';
+const ogLocale = String(frontmatter.lang ?? 'en').replace('-', '_');
 const lic = license(frontmatter.license);
 const cite = bibtex(frontmatter, authors, canonical);
 const docType = frontmatter.type ? String(frontmatter.type).trim() : '';
@@ -48,10 +66,25 @@ const joiner = (i: number, n: number) => (i === n - 1 ? '' : i === n - 2 ? (n > 
 <link rel="preload" as="font" type="font/woff2" href={spectral300} crossorigin>
 <link rel="preload" as="font" type="font/woff2" href={spectral400} crossorigin>
 <link rel="preload" as="font" type="font/woff2" href={spectral600} crossorigin>
+<meta name="theme-color" content="#F9F4EA">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content={siteName}>
+<meta property="og:locale" content={ogLocale}>
 <meta property="og:title" content={frontmatter.title}>
-{description && <meta property="og:description" content={description}>}
+{ogDescription && <meta property="og:description" content={ogDescription}>}
 {canonical && <meta property="og:url" content={canonical}>}
+{ogImage && <meta property="og:image" content={ogImage}>}
+{ogImage && <meta property="og:image:width" content={String(ogImageWidth)}>}
+{ogImage && <meta property="og:image:height" content={String(ogImageHeight)}>}
+{ogImage && <meta property="og:image:alt" content={ogImageAlt}>}
+{frontmatter.date && <meta property="article:published_time" content={isoDate(frontmatter.date)}>}
+{frontmatter.updated && <meta property="article:modified_time" content={isoDate(frontmatter.updated)}>}
+{authors.map((a) => <meta property="article:author" content={a.name}>)}
+<meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'}>
+<meta name="twitter:title" content={frontmatter.title}>
+{ogDescription && <meta name="twitter:description" content={ogDescription}>}
+{ogImage && <meta name="twitter:image" content={ogImage}>}
+{ogImage && <meta name="twitter:image:alt" content={ogImageAlt}>}
 <meta name="citation_title" content={frontmatter.title}>
 {authors.map((a) => <meta name="citation_author" content={a.name}>)}
 {frontmatter.date && <meta name="citation_publication_date" content={isoDate(frontmatter.date).replaceAll('-', '/')}>}
@@ -112,7 +145,10 @@ const joiner = (i: number, n: number) => (i === n - 1 ? '' : i === n - 2 ? (n > 
 {tocItems.length > 1 && (
 <nav class="toc" aria-label="Contents">
 <div class="toc-title">Contents</div>
+<button class="toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-list">Contents</button>
+<div class="toc-list" id="toc-list">
 {tocItems.map((s) => <a href={'#' + s.slug} class={s.depth === 3 ? 'toc-sub' : undefined}>{s.text}</a>)}
+</div>
 </nav>
 )}
 

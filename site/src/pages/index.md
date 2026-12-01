@@ -19,6 +19,10 @@ affiliations:
     name: Human-Centred Transformative AI Lab (HTAIL), Hasso-Plattner Institute, Potsdam, Germany
     url: https://hpi.de
 abstract: "Today's leading AI models excel at solo problem-solving, yet collaborative work still breaks down over poor communication and under-informing, a friction human users increasingly feel and downstream models suffer from directly."
+ogDescription: "Across 702 live episodes, 4,042 peer choices and 2,560 dropout handoffs across seven frontier models, we isolate under-informing and show how it breaks multi-agent work."
+image: og-card.png
+imageAlt: "Mighty Models, Terrible Teammates: chart showing mid-task handoff completion collapsing from 98–99% behind rule-sharing teammates to 65% behind GPT-6.2 Astra and 61% behind Kimi K3.1 Pro, with low-cost workers matching frontier models at 95–97% when upstream rules are shared."
+siteName: "Human-Centred Transformative AI Lab (HTAIL)"
 repository: https://github.com/gkaissis/mighty-models-terrible-teammates
 dataset:
   url: https://huggingface.co/datasets/gkaissis/mighty-models-terrible-teammates

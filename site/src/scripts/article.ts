@@ -241,6 +241,24 @@ addEventListener('afterprint', () => {
   openedForPrint = [];
 });
 
+// Mobile contents drawer toggle (desktop sidebar remains permanently visible).
+const tocToggle = document.querySelector<HTMLButtonElement>('[data-toc-toggle]');
+const tocNavEl = document.querySelector<HTMLElement>('.toc');
+if (tocToggle && tocNavEl) {
+  const setTocOpen = (open: boolean) => {
+    tocNavEl.classList.toggle('is-open', open);
+    tocToggle.setAttribute('aria-expanded', String(open));
+  };
+  tocToggle.addEventListener('click', () => {
+    setTocOpen(!tocNavEl.classList.contains('is-open'));
+  });
+  for (const link of tocNavEl.querySelectorAll<HTMLAnchorElement>('.toc-list a')) {
+    link.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 960px)').matches) setTocOpen(false);
+    });
+  }
+}
+
 // Side contents column scrollspy: tracks sections, subsections, and appendix headings.
 const tocNav = document.querySelector<HTMLElement>('.toc');
 const tocLinks = new Map(
