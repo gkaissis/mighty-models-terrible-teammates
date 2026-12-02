@@ -3,6 +3,7 @@ license: apache-2.0
 task_categories:
   - text-generation
 tags:
+  - arxiv:2612.01514
   - multi-agent
   - llm-evaluation
   - handoff-reliability
@@ -69,6 +70,7 @@ configs:
 Key-scrubbed, zstd-compressed Parquet release containing all trajectories, counterfactual choices, deterministic handoff evaluations, and surgical intervention artefacts required to independently reproduce the technical report.
 
 - **Technical Report:** https://gkaissis.github.io/mighty-models-terrible-teammates/
+- **Preprint (arXiv):** https://arxiv.org/abs/2612.01514
 - **Source Code and Reproducibility Package:** https://github.com/gkaissis/mighty-models-terrible-teammates
 
 ## Tables

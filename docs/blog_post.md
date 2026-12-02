@@ -2,7 +2,7 @@
 
 **Technical Report**, 25th of November 2026  
 **Authors:** [George Kaissis](https://g-k.ai) and [Florian A. Hölzl](https://hoelzl.one), Human-Centred Transformative AI Lab (HTAIL), Hasso-Plattner Institute, Potsdam, Germany  
-**Resources:** [Code (GitHub)](https://github.com/gkaissis/mighty-models-terrible-teammates) | [Data (HuggingFace)](https://huggingface.co/datasets/gkaissis/mighty-models-terrible-teammates)
+**Resources:** [Paper (arXiv)](https://arxiv.org/abs/2612.01514) | [Code (GitHub)](https://github.com/gkaissis/mighty-models-terrible-teammates) | [Data (HuggingFace)](https://huggingface.co/datasets/gkaissis/mighty-models-terrible-teammates)
 
 *Today's leading AI models excel at solo problem-solving, yet collaborative work still breaks down over poor communication and under-informing, a friction human users increasingly feel and downstream models suffer from directly.*
 
