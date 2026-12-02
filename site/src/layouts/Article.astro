@@ -34,7 +34,7 @@ const ogImage = rawImage
   : null;
 const ogImageAlt = frontmatter.imageAlt
   ? String(frontmatter.imageAlt).trim()
-  : `${frontmatter.title} — ${ogDescription}`;
+  : `${frontmatter.title}: ${ogDescription}`;
 const ogImageWidth = frontmatter.imageWidth ?? 1200;
 const ogImageHeight = frontmatter.imageHeight ?? 630;
 const siteName = frontmatter.siteName
@@ -49,10 +49,12 @@ const updated = longDate(frontmatter.updated);
 const hasDateline = Boolean(docType || published || updated);
 const dataset = linkItem(frontmatter.dataset, 'Data');
 const preprint = linkItem(frontmatter.preprint, 'Preprint');
+const arxivMatch = preprint?.url ? String(preprint.url).match(/arxiv\.org\/(?:abs|pdf)\/([0-9]+\.[0-9]+(?:v[0-9]+)?)/i) : null;
+const citationArxivId = frontmatter.arxivId ? String(frontmatter.arxivId).trim() : arxivMatch?.[1] ?? null;
 const funding = frontmatter.funding ? String(frontmatter.funding).trim() : '';
 const home = frontmatter.site;
 const marks = (a: Author) => [...(numbered ? a.marks : []), ...(a.equal ? ['*'] : []), ...(a.corresponding ? ['†'] : [])].join(',');
-const joiner = (i: number, n: number) => (i === n - 1 ? '' : i === n - 2 ? (n > 2 ? ', and ' : ' and ') : ', ');
+const joiner = (i: number, n: number) => (i === n - 1 ? '' : i === n - 2 ? ' and ' : ', ');
 ---
 <!doctype html>
 <html lang={frontmatter.lang ?? 'en'}>
@@ -89,6 +91,7 @@ const joiner = (i: number, n: number) => (i === n - 1 ? '' : i === n - 2 ? (n > 
 {authors.map((a) => <meta name="citation_author" content={a.name}>)}
 {frontmatter.date && <meta name="citation_publication_date" content={isoDate(frontmatter.date).replaceAll('-', '/')}>}
 {frontmatter.doi && <meta name="citation_doi" content={frontmatter.doi}>}
+{citationArxivId && <meta name="citation_arxiv_id" content={citationArxivId}>}
 <script is:inline>document.documentElement.classList.add('js');</script>
 </head>
 <body>
